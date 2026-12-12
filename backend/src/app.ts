@@ -9,11 +9,11 @@ import { errorHandler } from "./middleware/errorHandler"
 const app = express();
 
 app.use(express.json())
-app.use(clerkMiddleware())
 
 app.get("/health", (req,res) => {
     res.json({status:"ok", message:"sever is running "})
 })
+app.use(clerkMiddleware())
 
 app.use("/api/auth", authRoutes)
 app.use("/api/chats", chatRoutes)

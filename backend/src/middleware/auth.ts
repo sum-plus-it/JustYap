@@ -15,7 +15,8 @@ export const protectRoute = [
         try {
             // 2. Extract Clerk's auth ID and rename it to 'clerkId' to avoid confusion with MongoDB _id.
             const { userId: clerkId } = getAuth(req);
-            if (!clerkId) return res.status(401).json({ message: "Unauthorized - invalid token" });
+            //since we call requireAuth() this if check is not necessary
+            // if (!clerkId) return res.status(401).json({ message: "Unauthorized - invalid token" });
 
             // 3. Bridge Clerk auth to our DB by looking up the user via the stored clerkId field.
             const user = await User.findOne({ clerkId });
@@ -24,10 +25,10 @@ export const protectRoute = [
             // 4. Attach the actual MongoDB ObjectId (as string) to req.userId for all subsequent DB queries.
             req.userId = user.id.toString();
             next();
-            
+
         } catch (error) {
-            console.error("Error in protectRoute middleware", error);
-            res.status(500).json({ message: "Internal server error" });
+            res.status(500);
+            next(error);
         }
     }
 ]
